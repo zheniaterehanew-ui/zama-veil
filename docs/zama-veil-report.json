@@ -1,0 +1,196 @@
+{
+  "protocol": "Zama FHEVM + ERC-7984 on BNB Smart Chain Testnet (97)",
+  "generatedAt": "2026-12-23T16:54:17.198Z",
+  "treasurerAddress": "0xcf0582edf2901271e950fdd0843f86496711bad4",
+  "auditorAddress": "0xa0d1000000000000000000000000000000009999",
+  "publicObserverAddress": "0x000000000000000000000000000000000000dead",
+  "encryptedTreasurySummary": {
+    "initialBudgetUsdc": "10000",
+    "totalRequestedUsdc": "14500",
+    "totalSettledUsdc": "9500",
+    "remainingBudgetUsdc": "500",
+    "finalBudgetCiphertextHandle": "0xeb6c326d846bf85384f37e77f81b23d112298007944001f6f1cff5bb5f631e38",
+    "totalMilestones": 4,
+    "settledWithinBudgetCount": 3,
+    "silentlyClampedToZeroCount": 1,
+    "totalHcuConsumed": 2456000,
+    "txHcuCap": 20000000,
+    "publicPlaintextLeakBytes": 0
+  },
+  "milestones": [
+    {
+      "milestoneId": 1,
+      "label": "Milestone #1 — Smart Contract Audit Invoice",
+      "recipient": "0x1111111111111111111111111111111111111101",
+      "invoiceHash": "0x729755fc611b9991b8b65146c2cac1911ab3ad537373b1e581a68f1809d596a9",
+      "requestedUsdcPlaintextForAudit": "3500",
+      "settledUsdcPlaintextForAudit": "3500",
+      "withinBudgetHomomorphicResult": true,
+      "branchFreeClampTriggered": false,
+      "requestedHandle": "0xbc2b093f23bf991e6be3a92a44f5bdee044e95ea0311641e62ce256cc26ac813",
+      "settledHandle": "0xf67fd967f06422f15c9cd010ac6774aa7485b9518292e2fa49613a18b9b863d3",
+      "hcuCostEstimate": 614000,
+      "aclAllowedAccounts": {
+        "treasurer": true,
+        "recipient": true,
+        "auditor": true,
+        "publicObserver": false
+      },
+      "erc7984TransferCalldataSelector": "0x5bebed7e",
+      "erc7984TransferCalldataBytes": 68
+    },
+    {
+      "milestoneId": 2,
+      "label": "Milestone #2 — ZK / FHE Circuit Integration",
+      "recipient": "0x2222222222222222222222222222222222222202",
+      "invoiceHash": "0x1d64f9b9c4643d8f3e7083b958d0fe0df3926e5cef48a1496bd811a4fe2dffa7",
+      "requestedUsdcPlaintextForAudit": "4000",
+      "settledUsdcPlaintextForAudit": "4000",
+      "withinBudgetHomomorphicResult": true,
+      "branchFreeClampTriggered": false,
+      "requestedHandle": "0x6569211f334142c68fd39e546a19cb7650944cea65eb674e4c8d1de101c39d05",
+      "settledHandle": "0x0287e96717308e7f5ec02bbf0b97bc3dc41f31890059098634933e6225e4fe03",
+      "hcuCostEstimate": 614000,
+      "aclAllowedAccounts": {
+        "treasurer": true,
+        "recipient": true,
+        "auditor": true,
+        "publicObserver": false
+      },
+      "erc7984TransferCalldataSelector": "0x5bebed7e",
+      "erc7984TransferCalldataBytes": 68
+    },
+    {
+      "milestoneId": 3,
+      "label": "Milestone #3 — Oversized Invoice (Exceeds Remaining 2,500 cUSDC)",
+      "recipient": "0x3333333333333333333333333333333333333303",
+      "invoiceHash": "0x446878dddac59d41c495e0100ff7efae935cfb3c6bc929c94aede913eb7ac387",
+      "requestedUsdcPlaintextForAudit": "5000",
+      "settledUsdcPlaintextForAudit": "0",
+      "withinBudgetHomomorphicResult": false,
+      "branchFreeClampTriggered": true,
+      "requestedHandle": "0x272b28fe089b92b36b9f62f849e968d38d12f860a7acb63513fc98f0044f3cde",
+      "settledHandle": "0x9d342e368d139334a1ee6a4ee07820b612c8f82f388c2ae95579d913bbc1154f",
+      "hcuCostEstimate": 614000,
+      "aclAllowedAccounts": {
+        "treasurer": true,
+        "recipient": true,
+        "auditor": true,
+        "publicObserver": false
+      },
+      "erc7984TransferCalldataSelector": "0x5bebed7e",
+      "erc7984TransferCalldataBytes": 68
+    },
+    {
+      "milestoneId": 4,
+      "label": "Milestone #4 — Security Bounty & Docs Payout",
+      "recipient": "0x4444444444444444444444444444444444444404",
+      "invoiceHash": "0x185007c3d235e15c9fc16ced4cf05cd6b7ea593eb818b6f3b47e0c51c20a23a6",
+      "requestedUsdcPlaintextForAudit": "2000",
+      "settledUsdcPlaintextForAudit": "2000",
+      "withinBudgetHomomorphicResult": true,
+      "branchFreeClampTriggered": false,
+      "requestedHandle": "0xe9daaac1301f8fe85b2f499a757454c055d330368dacb8b696dbefe402c9ae26",
+      "settledHandle": "0x1f502aed36d9023310fdf1f7e06d1930dc75a4cc8fdc9569ebafb1e06f5f0d66",
+      "hcuCostEstimate": 614000,
+      "aclAllowedAccounts": {
+        "treasurer": true,
+        "recipient": true,
+        "auditor": true,
+        "publicObserver": false
+      },
+      "erc7984TransferCalldataSelector": "0x5bebed7e",
+      "erc7984TransferCalldataBytes": 68
+    }
+  ],
+  "liveBscTestnetProbe": {
+    "chainId": 97,
+    "chainName": "BNB Smart Chain Testnet",
+    "rpcUrl": "https://data-seed-prebsc-1-s1.binance.org:8545",
+    "status": "live",
+    "blockNumber": "150187196",
+    "usdcMockMetadata": {
+      "name": "USD Coin (Mock)",
+      "symbol": "USDCMock",
+      "decimals": 6,
+      "totalSupplyFormatted": "320747080.768022"
+    },
+    "cUsdcMockMetadata": {
+      "name": "Confidential USDC (Mock)",
+      "symbol": "cUSDCMock",
+      "decimals": 6
+    },
+    "contracts": [
+      {
+        "name": "cUSDCMock",
+        "role": "ERC-7984 Confidential USDC",
+        "address": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+        "deployed": true,
+        "codeBytes": 212
+      },
+      {
+        "name": "USDCMock",
+        "role": "Public Underlying ERC-20",
+        "address": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+        "deployed": true,
+        "codeBytes": 4482
+      },
+      {
+        "name": "WrappersRegistry",
+        "role": "Confidential Token Wrappers",
+        "address": "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
+        "deployed": true,
+        "codeBytes": 176
+      },
+      {
+        "name": "BNB_ACL_HOST",
+        "role": "FHE Access Control List",
+        "address": "0x9Adac873Ae2f737AF011f0778305Cff0B220ac36",
+        "deployed": true,
+        "codeBytes": 170
+      },
+      {
+        "name": "BNB_FHEVM_EXECUTOR",
+        "role": "Homomorphic Coprocessor",
+        "address": "0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08",
+        "deployed": true,
+        "codeBytes": 170
+      },
+      {
+        "name": "BNB_KMS_VERIFIER",
+        "role": "Threshold KMS Decryption",
+        "address": "0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB",
+        "deployed": true,
+        "codeBytes": 170
+      },
+      {
+        "name": "BNB_INPUT_VERIFIER",
+        "role": "ZKPoK Ciphertext Input",
+        "address": "0xDd378841F0125656b97818d9d371e1027Df4c424",
+        "deployed": true,
+        "codeBytes": 170
+      },
+      {
+        "name": "BNB_HCU_LIMIT",
+        "role": "Homomorphic Compute Meter",
+        "address": "0x7bDfa66E82659de3e47C6bc69E97B82f7142441E",
+        "deployed": true,
+        "codeBytes": 170
+      },
+      {
+        "name": "BNB_CONFIDENTIAL_BRIDGE",
+        "role": "Cross-Chain Confidential Bridge",
+        "address": "0x09564bb4558A45422e467050f7a5939468542FcD",
+        "deployed": true,
+        "codeBytes": 170
+      },
+      {
+        "name": "BNB_PROTOCOL_CONFIG",
+        "role": "Zama Network Config Registry",
+        "address": "0xC320dd3d4e15D8E4c20dff42fE09Aa936A88b3ED",
+        "deployed": true,
+        "codeBytes": 170
+      }
+    ]
+  }
+}

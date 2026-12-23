@@ -1,0 +1,22 @@
+{
+  "name": "zama-veil",
+  "version": "1.0.0",
+  "description": "ZamaVeil — Confidential FHEVM Treasury, Homomorphic Budget Clamping & ERC-7984 cUSDCMock Escrow on BNB Smart Chain Testnet (Chain ID 97)",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "vitest run",
+    "demo": "tsx src/cli/demo.ts"
+  },
+  "dependencies": {
+    "viem": "^2.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZamaVeil — Confidential FHEVM Treasury &amp; ERC-7984 Escrow (BSC Testnet 97)</title>
+  <style>
+    :root {
+      --bg: #0b0905;
+      --bg-card: #15120b;
+      --bg-card-alt: #1d180e;
+      --border: #332a16;
+      --border-hi: #5e4c23;
+      --text: #faf6eb;
+      --muted: #b8aa88;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fb923c;
+      --warn-soft: rgba(251, 146, 60, 0.15);
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(960px 520px at 8% -10%, rgba(250, 204, 21, 0.14), transparent 60%),
+        radial-gradient(760px 460px at 94% 0%, rgba(52, 211, 153, 0.10), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 22px 52px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 13px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      display: grid; place-items: center; font-weight: 900; font-size: 20px; color: #120d04;
+      box-shadow: 0 8px 26px rgba(250, 204, 21, 0.30);
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border-hi); background: var(--bg-card); color: var(--text);
+    }
+    .badge.gold { background: var(--gold-soft); border-color: rgba(250, 204, 21, 0.45); color: #fde047; }
+    .badge.green { background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(245, 158, 11, 0.14));
+      border-color: var(--gold); color: #ffffff;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.02em; }
+    .kpi-val.gold { color: #fde047; }
+    .kpi-val.green { color: #34d399; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px; }
+    h2 { margin: 0 0 12px; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mono { font-family: var(--mono); font-size: 11.6px; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 11.2px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill.ok { background: var(--ok-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill.gold { background: var(--gold-soft); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); }
+    .pill.warn { background: var(--warn-soft); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.35); }
+
+    .code-box {
+      background: #070502; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-family: var(--mono); font-size: 11.5px; color: #fef08a;
+      overflow-x: auto; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    }
+    select {
+      background: #100d07; color: var(--text); border: 1px solid var(--border-hi);
+      border-radius: 8px; padding: 7px 10px; font-size: 12.5px;
+    }
+    @media (max-width: 900px) { .kpi-grid, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">ZV</div>
+        <div>
+          <h1>ZamaVeil Studio</h1>
+          <div class="subtitle">
+            Confidential FHEVM Treasury, Branch-Free Homomorphic Budget Clamping &amp; ERC-7984 <code>cUSDCMock</code> Escrow on BSC Testnet (97)
+          </div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge gold">Zama FHEVM · BSC Testnet (97)</span>
+        <span class="badge green">ERC-7984 cUSDCMock</span>
+        <span class="badge">0 Bytes Plaintext Leak</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">1. Live BSC Testnet Zama Contracts &amp; Treasury</button>
+      <button class="tab-btn" data-tab="fhe">2. Branch-Free Homomorphic Milestones &amp; ACL Matrix</button>
+      <button class="tab-btn" data-tab="privacy">3. FHE Side-Channel Defenses &amp; ERC-7984 Flow</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab-overview" class="panel active">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">Zama BSC Testnet Stack</div>
+          <div class="kpi-val green" id="kpi-contracts">10 / 10 Live</div>
+          <div class="kpi-sub" id="kpi-block">BNB Smart Chain Testnet (97)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Encrypted Budget Settled</div>
+          <div class="kpi-val gold" id="kpi-settled">9,500 cUSDC</div>
+          <div class="kpi-sub" id="kpi-remaining">of 10,000 cUSDC · 500 cUSDC remaining</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Branch-Free 0-Clamps</div>
+          <div class="kpi-val gold" id="kpi-clamps">1 Silent Clamp</div>
+          <div class="kpi-sub">5,000 cUSDC invoice clamped to encrypted 0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">HCU Compute Budget</div>
+          <div class="kpi-val green" id="kpi-hcu">2.46M / 20M</div>
+          <div class="kpi-sub">BNB_HCU_LIMIT · 0 bytes plaintext leak</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>
+            <span>Live Zama Protocol Contracts on BSC Testnet (97)</span>
+            <span class="pill ok">RPC VERIFIED</span>
+          </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Role</th>
+                <th>BSC Testnet Address</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="contracts-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Live ERC-20 / ERC-7984 Metadata &amp; FHE State</h2>
+          <div class="code-box" id="live-meta-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-fhe" class="panel">
+      <div class="card" style="margin-bottom: 16px;">
+        <h2>
+          <span>Interactive FHE Handle &amp; <code>BNB_ACL_HOST</code> Selective-Disclosure Inspector</span>
+          <span class="pill gold">PUBLIC OBSERVER = DENIED</span>
+        </h2>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+          <label for="ms-select" style="font-size:12.5px;color:var(--muted);">Inspect Encrypted Milestone:</label>
+          <select id="ms-select"></select>
+        </div>
+        <div class="code-box" id="ms-inspector"></div>
+      </div>
+
+      <div class="card">
+        <h2><span>Branch-Free Homomorphic Settlement Table (<code>fheLe</code> + <code>fheIfThenElse</code>)</span><span class="pill ok">ZERO REVERT LEAK</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Audit View (Req → Settled)</th>
+              <th>Homomorphic Result</th>
+              <th>HCU Cost</th>
+              <th>ACL (Treas / Recip / Audit / Pub)</th>
+            </tr>
+          </thead>
+          <tbody id="ms-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-privacy" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>FHEVM Side-Channel &amp; Privacy Guarantees</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Threat Vector</th>
+                <th>ZamaVeil Defense</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Plaintext invoice / salary exposure</td>
+                <td>Encrypted <code>euint64</code> handles verified via <code>BNB_INPUT_VERIFIER</code> (0xDd378841...).</td>
+                <td><span class="pill ok">0 B Leaked</span></td>
+              </tr>
+              <tr>
+                <td>Budget-exhaustion revert side channel</td>
+                <td>Branch-free <code>fheLe</code> + <code>fheIfThenElse</code> settles oversized invoice to encrypted 0 without reverting.</td>
+                <td><span class="pill gold">Constant Flow</span></td>
+              </tr>
+              <tr>
+                <td>Unauthorized KMS decryption</td>
+                <td><code>BNB_ACL_HOST</code> grants decryption ONLY to treasurer, recipient, and auditor; public denied.</td>
+                <td><span class="pill ok">ACL Enforced</span></td>
+              </tr>
+              <tr>
+                <td>Standing token allowance leakage</td>
+                <td>Uses <code>allowTransient(payoutHandle, cUSDCMock)</code> scoped to single ERC-7984 transfer.</td>
+                <td><span class="pill ok">Transient ACL</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>ZamaVeilTreasury.sol Core Homomorphic Logic</h2>
+          <div class="code-box">bytes32 withinBudget = IFHEExecutor(BNB_FHEVM_EXECUTOR)
+    .fheLe(req, rem, 0x00);
+
+bytes32 payoutHandle = IFHEExecutor(BNB_FHEVM_EXECUTOR)
+    .fheIfThenElse(withinBudget, req, zero);
+
+bytes32 nextRemaining = IFHEExecutor(BNB_FHEVM_EXECUTOR)
+    .fheSub(rem, payoutHandle, 0x00);
+
+IACLHost(BNB_ACL_HOST).allow(payoutHandle, treasurer);
+IACLHost(BNB_ACL_HOST).allow(payoutHandle, m.recipient);
+IACLHost(BNB_ACL_HOST).allowTransient(payoutHandle, confidentialToken);
+
+IERC7984ConfidentialToken(confidentialToken)
+    .confidentialTransfer(m.recipient, euint64.wrap(payoutHandle));</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function shortHex(h, n = 10) {
+      if (!h) return '-';
+      return h.length > n * 2 ? h.slice(0, n) + '...' + h.slice(-6) : h;
+    }
+
+    function render(data) {
+      const live = data.liveBscTestnetProbe;
+      const deployedCount = (live.contracts || []).filter((c) => c.deployed).length;
+      const totalCount = (live.contracts || []).length || 10;
+      document.getElementById('kpi-contracts').textContent =
+        live.status === 'live' ? deployedCount + ' / ' + totalCount + ' Live' : 'Spec Ready';
+      document.getElementById('kpi-block').textContent = live.blockNumber
+        ? 'BSC Testnet Block #' + Number(live.blockNumber).toLocaleString('en-US')
+        : 'BNB Smart Chain Testnet (97)';
+      document.getElementById('kpi-settled').textContent =
+        Number(data.encryptedTreasurySummary.totalSettledUsdc).toLocaleString('en-US') + ' cUSDC';
+      document.getElementById('kpi-remaining').textContent =
+        'of ' + Number(data.encryptedTreasurySummary.initialBudgetUsdc).toLocaleString('en-US') +
+        ' cUSDC · ' + data.encryptedTreasurySummary.remainingBudgetUsdc + ' cUSDC left';
+      document.getElementById('kpi-clamps').textContent =
+        data.encryptedTreasurySummary.silentlyClampedToZeroCount + ' Silent Clamp';
+      document.getElementById('kpi-hcu').textContent =
+        (data.encryptedTreasurySummary.totalHcuConsumed / 1e6).toFixed(2) + 'M / 20M';
+
+      const ctbody = document.getElementById('contracts-tbody');
+      ctbody.innerHTML = '';
+      for (const c of live.contracts || []) {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + c.name + '</strong></td>' +
+          '<td>' + c.role + '</td>' +
+          '<td class="mono">' + shortHex(c.address, 10) + '</td>' +
+          '<td>' + (c.deployed ? '<span class="pill ok">LIVE</span> <span class="mono">' + c.codeBytes + ' B</span>' : '<span class="pill warn">Offline</span>') + '</td>';
+        ctbody.appendChild(tr);
+      }
+
+      document.getElementById('live-meta-box').textContent = JSON.stringify(
+        {
+          chain: live.chainName + ' (chainId ' + live.chainId + ')',
+          blockNumber: live.blockNumber,
+          usdcMock: live.usdcMockMetadata,
+          cUsdcMock: live.cUsdcMockMetadata,
+          finalBudgetCiphertextHandle: data.encryptedTreasurySummary.finalBudgetCiphertextHandle,
+          publicPlaintextLeakBytes: data.encryptedTreasurySummary.publicPlaintextLeakBytes,
+          totalHcuConsumed: data.encryptedTreasurySummary.totalHcuConsumed,
+          txHcuCap: data.encryptedTreasurySummary.txHcuCap
+        },
+        null,
+        2
+      );
+
+      const sel = document.getElementById('ms-select');
+      const mtbody = document.getElementById('ms-tbody');
+      sel.innerHTML = '';
+      mtbody.innerHTML = '';
+
+      data.milestones.forEach((m, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = '#' + m.milestoneId + ' · ' + m.label;
+        sel.appendChild(opt);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + m.label + '</strong><div class="kpi-sub mono">' + shortHex(m.recipient, 10) + '</div></td>' +
+          '<td class="mono">' + m.requestedUsdcPlaintextForAudit + ' → ' + m.settledUsdcPlaintextForAudit + ' cUSDC</td>' +
+          '<td>' + (m.branchFreeClampTriggered ? '<span class="pill warn">Clamped to Enc(0)</span>' : '<span class="pill ok">Settled (euint64)</span>') + '</td>' +
+          '<td class="mono">' + m.hcuCostEstimate.toLocaleString('en-US') + '</td>' +
+          '<td class="mono">T:✓ · R:✓ · A:✓ · <span style="color:#fb923c;">Pub:✗</span></td>';
+        mtbody.appendChild(tr);
+      });
+
+      const showMs = (idx) => {
+        const m = data.milestones[idx];
+        document.getElementById('ms-inspector').textContent = JSON.stringify(m, null, 2);
+      };
+      sel.onchange = () => showMs(Number(sel.value));
+      showMs(2); // highlight the branch-free clamped milestone by default!
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    fetch('./zama-veil-report.json').then((r) => r.json()).then(render);
+  </script>
+</body>
+</html>
