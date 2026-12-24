@@ -5,6 +5,7 @@
 
 - **Live Studio:** https://zheniaterehanew-ui.github.io/zama-veil/
 - **HD Demo Video:** https://zheniaterehanew-ui.github.io/zama-veil/ZamaVeil_Demo.mp4
+- **Live BSC Testnet (97) Deployment (`ZamaVeilTreasury`):** [`0x46890d446255d7ea5c9c9e699a7df626ed040a2d`](https://testnet.bscscan.com/address/0x46890d446255d7ea5c9c9e699a7df626ed040a2d) (Tx: `0xd6d9edea6c5d8f853ed90ac513aa28b3e069edc16aa55a187ba3097a1e9fe2f3`, Block `150328998`)
 - **FHE Privacy & Side-Channel Model:** [FHE_PRIVACY_MODEL.md](FHE_PRIVACY_MODEL.md)
 
 ---
